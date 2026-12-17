@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Berkah Lokal — E-Commerce Produk UMKM Nusantara</title>
+  <meta name="description" content="Toko online UMKM Toko Berkah Lokal. Menyediakan makanan khas, minuman rempah, dan kerajinan tangan 100% produk lokal berkualitas. Bisa COD & pesan mudah via WhatsApp." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Promo Top Bar dengan Countdown Flash Sale -->
+  <div class="promo-bar" id="promoBar">
+    <div class="container promo-bar-inner">
+      <p>
+        <i class="fa-solid fa-bolt"></i>
+        <span>Flash Sale! <strong>Diskon 10%</strong> kode:</span>
+        <button type="button" class="promo-code-chip" id="copyPromoBtn" title="Klik untuk salin kode promo">
+          UMKM10 <i class="fa-regular fa-copy"></i>
+        </button>
+        <span class="promo-divider">•</span>
+        <span class="countdown-wrap">
+          Berakhir dalam <strong id="flashCountdown">04:59:59</strong>
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" aria-label="Toko Berkah Lokal Beranda">
+        <span class="brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span class="brand-text">
+          <strong>Berkah Lokal</strong>
+          <small>UMKM Nusantara</small>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#produk" class="nav-link">Produk</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#testimoni" class="nav-link">Testimoni</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <!-- Live Search -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Cari rendang, kopi, batik..."
+          aria-label="Cari produk"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Hapus pencarian">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Navbar Actions -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Ganti tema gelap atau terang" title="Dark / Light Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button type="button" class="icon-btn" id="wishlistOpenBtn" aria-label="Produk Favorit" title="Wishlist / Favorit">
+          <i class="fa-regular fa-heart"></i>
+          <span class="cart-badge badge-secondary hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="historyBtn" aria-label="Riwayat Pesanan" title="Riwayat Pesanan">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span class="cart-badge badge-secondary hidden" id="historyBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn cart-btn" id="cartOpenBtn" aria-label="Buka Keranjang Belanja" title="Keranjang Belanja">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="beranda">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-pill">
+            <i class="fa-solid fa-award"></i> Katalog Resmi UMKM Lokal Terkurasi
+          </span>
+          <h1>Cita Rasa Autentik &amp; Karya Pengrajin Nusantara Langsung ke Rumah Anda</h1>
+          <p class="hero-subtitle">
+            Belanja produk makanan, minuman herbal, dan kerajinan tangan asli Indonesia dengan kualitas terjaga, gratis ongkir lokal min. Rp150.000, serta kemudahan pesan via WhatsApp.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#produk" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-bag-shopping"></i> Belanja Sekarang
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="heroPromoFilterBtn">
+              <i class="fa-solid fa-fire"></i> Lihat Produk Promo
+            </button>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <i class="fa-solid fa-certificate"></i>
+              <span>100% Produk Lokal</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Respon Cepat</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+              <span>Bisa COD</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-truck-fast"></i>
+              <span>Gratis Ongkir &ge; Rp150rb</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-showcase">
+            <div class="showcase-badge">
+              <i class="fa-solid fa-fire"></i> Menu Unggulan Hari Ini
+            </div>
+            <div class="showcase-img-wrap">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lamb_rendang.jpg/960px-Lamb_rendang.jpg"
+                alt="Rendang Daging Sapi Nusantara"
+              />
+            </div>
+            <h3>Paket Kuliner &amp; Oleh-Oleh UMKM</h3>
+            <p>Masakan rempah tradisional, camilan renyah, hingga kopi sangrai pilihan.</p>
+            <div class="showcase-stats">
+              <div>
+                <strong>4.9/5</strong>
+                <span>Rating Pembeli</span>
+              </div>
+              <div>
+                <strong>1.850+</strong>
+                <span>Pesanan Sukses</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog & Filter Produk -->
+    <section class="section catalog-section" id="produk">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Katalog Pilihan</span>
+            <h2>Produk Unggulan UMKM</h2>
+          </div>
+          <p class="section-desc">Klik produk untuk melihat galeri foto, spesifikasi, ulasan pembeli, atau pilih varian langsung.</p>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="category-filters" id="categoryFilters" role="tablist" aria-label="Filter kategori produk">
+            <button type="button" class="filter-btn active" data-category="Semua">Semua</button>
+            <button type="button" class="filter-btn" data-category="Terlaris">
+              <i class="fa-solid fa-fire"></i> Terlaris
+            </button>
+            <button type="button" class="filter-btn" data-category="Promo">
+              <i class="fa-solid fa-percent"></i> Promo
+            </button>
+            <button type="button" class="filter-btn" data-category="Makanan">Makanan</button>
+            <button type="button" class="filter-btn" data-category="Minuman">Minuman</button>
+            <button type="button" class="filter-btn" data-category="Kerajinan">Kerajinan</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="stock-toggle-label">
+              <input type="checkbox" id="onlyAvailableCheckbox" />
+              <span>Stok Tersedia</span>
+            </label>
+
+            <div class="sort-wrapper">
+              <i class="fa-solid fa-filter"></i>
+              <select id="priceRangeSelect" aria-label="Filter rentang harga">
+                <option value="all">Semua Harga</option>
+                <option value="under50">&lt; Rp50.000</option>
+                <option value="50to100">Rp50.000 – Rp100.000</option>
+                <option value="above100">&gt; Rp100.000</option>
+              </select>
+            </div>
+
+            <div class="sort-wrapper">
+              <i class="fa-solid fa-arrow-up-wide-short"></i>
+              <select id="sortSelect" aria-label="Urutkan produk">
+                <option value="terbaru">Urutkan: Terbaru</option>
+                <option value="terlaris">Paling Laris</option>
+                <option value="rating">Rating Tertinggi</option>
+                <option value="harga-terendah">Harga Terendah</option>
+                <option value="harga-tertinggi">Harga Tertinggi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Count Info -->
+        <div class="catalog-meta">
+          <span id="productCountText">Menampilkan 0 produk</span>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Diisi dinamis oleh script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyProductState">
+          <i class="fa-solid fa-box-open"></i>
+          <h3>Produk tidak ditemukan</h3>
+          <p>Coba ubah kata kunci pencarian, rentang harga, atau pilih kategori lain.</p>
+          <button type="button" class="btn btn-outline" id="resetFilterBtn">Reset Semua Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang UMKM -->
+    <section class="section about-section" id="tentang">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h2>Memberdayakan Pengrajin &amp; Produsen Lokal Sejak 2021</h2>
+          <p>
+            <strong>Toko Berkah Lokal</strong> bermitra langsung dengan lebih dari 25 pelaku UMKM daerah. Setiap makanan ringan, sambal rumahan, minuman herbal, hingga karya batik dan kulit dibuat secara higienis dengan bahan baku pilihan.
+          </p>
+          <div class="about-features">
+            <div class="about-feature-item">
+              <i class="fa-solid fa-leaf"></i>
+              <div>
+                <h4>Bahan Baku Alami</h4>
+                <p>Tanpa pengawet buatan, diproses segar setiap minggu.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <h4>Garansi Kemasan Aman</h4>
+                <p>Kemas vakum &amp; bubble wrap tebal untuk pengiriman luar kota.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-metrics">
+          <div class="metric-box">
+            <strong>25+</strong>
+            <span>Mitra Pengrajin Lokal</span>
+          </div>
+          <div class="metric-box">
+            <strong>100%</strong>
+            <span>Buatan Indonesia</span>
+          </div>
+          <div class="metric-box">
+            <strong>&lt; 15 mnt</strong>
+            <span>Rata-rata Respon Admin</span>
+          </div>
+          <div class="metric-box">
+            <strong>COD / QRIS</strong>
+            <span>Pembayaran Fleksibel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Pelanggan -->
+    <section class="section testimonials-section" id="testimoni">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Kata Mereka</span>
+            <h2>Testimoni Pelanggan</h2>
+          </div>
+          <p class="section-desc">Ulasan nyata dari pembeli yang sudah berbelanja di Toko Berkah Lokal.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Keripik tempe dan sambal bawangnya benar-benar renyah dan fresh! Pengemasan aman banget pakai bubble wrap, pesan pagi sore sudah sampai."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">RN</div>
+              <div>
+                <strong>Rina Novitasari</strong>
+                <small>Pembeli Makanan &amp; Minuman</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Dompet kulit dan kain batik tulisnya rapi banget pengerjaannya, cocok buat kado. Fitur hitung ongkir dan checkout via WhatsApp juga praktis!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">DP</div>
+              <div>
+                <strong>Dimas Pratama</strong>
+                <small>Pembeli Produk Kerajinan</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Kopi arabika dan madu hutannya asli, aromanya mantap. Pakai kode UMKM10 langsung dapat potongan 10% plus gratis ongkir kurir lokal."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SA</div>
+              <div>
+                <strong>Siti Aminah</strong>
+                <small>Pelanggan Setia</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / Klaim Info Promo -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="section-eyebrow">Info Promo &amp; Produk Baru</span>
+            <h3>Dapatkan Info Diskon Mingguan UMKM</h3>
+            <p>Masukkan email atau nomor WhatsApp Anda untuk mendapatkan notifikasi stok baru dan kode voucher eksklusif.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="text" id="newsletterInput" placeholder="Masukkan Email atau No. WhatsApp..." required />
+            <button type="submit" class="btn btn-primary">Daftar Promo</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Pertanyaan Umum</span>
+            <h2>Frequently Asked Questions (FAQ)</h2>
+          </div>
+          <p class="section-desc">Informasi seputar pemesanan, ongkos kirim, dan metode pembayaran.</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana cara memesan produk di Toko Berkah Lokal?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Pilih produk yang diinginkan, tentukan varian dan jumlahnya lalu klik "Tambah ke Keranjang" atau "Beli Langsung". Isi data pengiriman di form checkout, sistem akan otomatis menghitung ongkos kirim dan membuka WhatsApp admin dengan rincian pesanan lengkap.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apakah ada promo Gratis Ongkir dan bisa bayar di tempat (COD)?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Ya! Belanja minimal Rp150.000 otomatis mendapatkan Gratis Ongkir untuk Kurir Lokal. Kami juga melayani pembayaran COD untuk Kurir Lokal dan Ambil di Toko, serta Transfer Bank &amp; QRIS untuk pengiriman ekspedisi seluruh Indonesia.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apa saja kode promo yang tersedia?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Anda bisa menggunakan kode <strong>UMKM10</strong> untuk diskon 10%, <strong>BERKAH5</strong> untuk diskon 5%, atau <strong>HEMAT20</strong> untuk potongan langsung Rp20.000 (minimal belanja Rp150.000).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apakah saya bisa melihat struk atau memesan ulang riwayat pesanan?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Tentu! Klik ikon jam (Riwayat Pesanan) di bagian atas navbar. Di sana Anda bisa melihat detail transaksi sebelumnya, mencetak struk, atau klik tombol "Pesan Lagi" untuk langsung memasukkan barang yang sama ke keranjang.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-store"></i></span>
+          <span class="brand-text">
+            <strong>Berkah Lokal</strong>
+            <small>UMKM Nusantara</small>
+          </span>
+        </a>
+        <p>Menghadirkan produk lokal terbaik dari tangan pengrajin dan pelaku UMKM Indonesia langsung ke rumah Anda.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Alamat Toko</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Jl. Merdeka Kreatif No. 45, Kec. Coblong, Kota Bandung, Jawa Barat 40132</p>
+        <p><i class="fa-solid fa-phone"></i> +62 812-3456-7890</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Jam Operasional</h4>
+        <p><i class="fa-regular fa-clock"></i> Senin – Sabtu: 08.00 – 20.00 WIB</p>
+        <p><i class="fa-regular fa-clock"></i> Minggu: 09.00 – 17.00 WIB</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tautan Cepat</h4>
+        <ul class="footer-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#produk">Katalog Produk</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="currentYear">2026</span> Toko Berkah Lokal. Dibuat untuk mendukung UMKM Indonesia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/6281234567890?text=Halo%20Toko%20Berkah%20Lokal%2C%20saya%20ingin%20bertanya%20tentang%20produk%20UMKM."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    id="floatingWaBtn"
+    aria-label="Chat via WhatsApp"
+    title="Hubungi kami via WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>Chat Admin</span>
+  </a>
+
+  <!-- Modal Detail Produk (Galeri, Spesifikasi, Ulasan & Produk Terkait) -->
+  <div class="modal-overlay hidden" id="productModalOverlay" aria-hidden="true">
+    <div class="modal modal-xl" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close" id="closeProductModalBtn" aria-label="Tutup detail produk">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="productModalBody">
+        <!-- Diisi dinamis oleh script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Wishlist / Favorit -->
+  <div class="modal-overlay hidden" id="wishlistModalOverlay" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle">
+      <div class="modal-header">
+        <h3 id="wishlistModalTitle"><i class="fa-solid fa-heart text-danger"></i> Produk Favorit Anda</h3>
+        <button type="button" class="modal-close-inline" id="closeWishlistModalBtn" aria-label="Tutup wishlist">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="wishlist-list" id="wishlistList">
+        <!-- Diisi dinamis oleh script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop Overlay untuk Cart Drawer -->
+  <div class="drawer-overlay hidden" id="cartOverlay"></div>
+
+  <!-- Keranjang Belanja (Cart Drawer) -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3><i class="fa-solid fa-bag-shopping"></i> Keranjang Belanja</h3>
+        <small id="drawerItemCount">0 barang</small>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="text-danger-btn" id="clearCartBtn" title="Kosongkan Keranjang">
+          <i class="fa-regular fa-trash-can"></i> Kosongkan
+        </button>
+        <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Tutup keranjang">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="free-shipping-bar" id="freeShippingBar">
+      <p id="freeShippingText">Belanja Rp150.000 untuk Gratis Ongkir Kurir Lokal!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeShippingFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Daftar item keranjang diisi dinamis oleh script.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <!-- Quick Voucher Chips -->
+      <div class="voucher-suggestions">
+        <span>Voucher tersedia:</span>
+        <button type="button" class="voucher-mini-chip" data-code="UMKM10">UMKM10 (10%)</button>
+        <button type="button" class="voucher-mini-chip" data-code="BERKAH5">BERKAH5 (5%)</button>
+        <button type="button" class="voucher-mini-chip" data-code="HEMAT20">HEMAT20 (-20rb)</button>
+      </div>
+
+      <!-- Kode Promo -->
+      <div class="promo-input-group">
+        <input type="text" id="promoCodeInput" placeholder="Masukkan kode promo..." aria-label="Kode promo" />
+        <button type="button" class="btn btn-outline" id="applyPromoBtn">Pakai</button>
+      </div>
+      <div class="promo-active-info hidden" id="promoActiveInfo">
+        <span><i class="fa-solid fa-circle-check"></i> Kode <strong id="activePromoLabel"></strong> aktif</span>
+        <button type="button" id="removePromoBtn" class="remove-promo-btn">Hapus</button>
+      </div>
+
+      <!-- Rincian Harga -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp0</span>
+        </div>
+        <div class="summary-row discount-row">
+          <span>Diskon</span>
+          <span id="cartDiscount">-Rp0</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Estimasi Total</span>
+          <strong id="cartTotal">Rp0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceedCheckoutBtn">
+        Lanjut Checkout <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal Checkout & Integrasi WhatsApp -->
+  <div class="modal-overlay hidden" id="checkoutModalOverlay" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle"><i class="fa-brands fa-whatsapp"></i> Checkout Pesanan</h3>
+        <button type="button" class="modal-close-inline" id="closeCheckoutModalBtn" aria-label="Tutup form checkout">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="checkout-summary-card">
+          <div class="checkout-items-preview" id="checkoutItemsPreview"></div>
+          <div class="checkout-breakdown">
+            <div class="summary-row">
+              <span>Subtotal (<span id="checkoutItemCount">0 item</span>)</span>
+              <span id="checkoutSubtotalAmount">Rp0</span>
+            </div>
+            <div class="summary-row discount-row">
+              <span>Diskon Promo</span>
+              <span id="checkoutDiscountAmount">-Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span>Ongkos Kirim</span>
+              <span id="checkoutShippingAmount">Rp0</span>
+            </div>
+            <div class="summary-row total-row">
+              <strong>Total Bayar</strong>
+              <strong class="text-primary" id="checkoutTotalAmount">Rp0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="buyerName">Nama Pembeli <span class="required">*</span></label>
+            <input type="text" id="buyerName" name="buyerName" placeholder="Contoh: Budi Santoso" required />
+          </div>
+
+          <div class="form-group">
+            <label for="buyerPhone">No. WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="buyerPhone" name="buyerPhone" placeholder="Contoh: 081234567890" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerAddress">Alamat Lengkap <span class="required">*</span></label>
+          <textarea id="buyerAddress" name="buyerAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota..." required></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="shippingMethod">Pilihan Pengiriman <span class="required">*</span></label>
+            <select id="shippingMethod" name="shippingMethod" required>
+              <option value="">-- Pilih Pengiriman --</option>
+              <option value="Ambil di Toko">Ambil di Toko (Gratis)</option>
+              <option value="Kurir Lokal">Kurir Lokal (Rp10.000 / Gratis &ge; Rp150rb)</option>
+              <option value="Ekspedisi">Ekspedisi JNE/J&amp;T (Rp18.000)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Metode Pembayaran <span class="required">*</span></label>
+            <select id="paymentMethod" name="paymentMethod" required>
+              <option value="">-- Pilih Pembayaran --</option>
+              <option value="Transfer Bank">Transfer Bank (BCA / BRI / Mandiri)</option>
+              <option value="QRIS">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+              <option value="COD">COD (Bayar di Tempat)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="payment-info-box hidden" id="paymentInfoBox"></div>
+
+        <div class="form-group">
+          <label for="orderNotes">Catatan (Opsional)</label>
+          <input type="text" id="orderNotes" name="orderNotes" placeholder="Contoh: Tolong bungkus terpisah atau kirim sore" />
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp btn-block btn-lg">
+          <i class="fa-brands fa-whatsapp"></i> Kirim Pesanan via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Riwayat Pesanan -->
+  <div class="modal-overlay hidden" id="historyModalOverlay" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+      <div class="modal-header">
+        <h3 id="historyModalTitle"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pesanan</h3>
+        <button type="button" class="modal-close-inline" id="closeHistoryModalBtn" aria-label="Tutup riwayat pesanan">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="history-toolbar">
+        <input type="search" id="historySearchInput" placeholder="Cari nomor pesanan atau nama..." />
+        <button type="button" class="text-danger-btn" id="clearHistoryBtn">
+          <i class="fa-regular fa-trash-can"></i> Hapus Semua
+        </button>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <!-- Diisi dinamis oleh script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Struk Pesanan (Printable Receipt) -->
+  <div class="modal-overlay hidden" id="receiptModalOverlay" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="modal-header no-print">
+        <h3 id="receiptModalTitle"><i class="fa-solid fa-receipt"></i> Struk Pesanan</h3>
+        <button type="button" class="modal-close-inline" id="closeReceiptModalBtn" aria-label="Tutup struk">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="receiptContent" class="receipt-content"></div>
+      <div class="receipt-actions no-print">
+        <button type="button" class="btn btn-primary btn-block" id="printReceiptBtn">
+          <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
